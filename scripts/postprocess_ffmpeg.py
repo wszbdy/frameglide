@@ -286,7 +286,7 @@ def postprocess_episode(project_root: Path, episode_dir: Path) -> None:
             "loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
         )
         ffmpeg_inputs = ["-i", str(raw_video), "-i", str(bgm_path)]
-        mix_label = "Mixing voice + sidechain-ducked BGM & mastering OneTake MP4"
+        mix_label = "Mixing voice + sidechain-ducked BGM & mastering FrameGlide MP4"
 
     run_cmd(
         [
@@ -337,7 +337,7 @@ def postprocess_episode(project_root: Path, episode_dir: Path) -> None:
             "2",
             str(cover_img),
         ],
-        f"Extracting OneTake cover frame at t={cover_time}s (cover.png)",
+        f"Extracting FrameGlide cover frame at t={cover_time}s (cover.png)",
     )
 
     # Export optional publish copy
@@ -380,4 +380,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

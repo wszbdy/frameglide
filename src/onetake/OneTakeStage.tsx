@@ -255,7 +255,7 @@ export const OneTakeStage: React.FC<OneTakeStageProps> = ({
           seriesName={seriesName}
           episodeNumber={episodeNumber}
           accentColor={palette.primary}
-          subTag="ONETAKE"
+          subTag="FRAMEGLIDE"
           avatarAsset={avatarAsset}
         />
       )}

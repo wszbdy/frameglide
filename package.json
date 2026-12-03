@@ -1,7 +1,7 @@
 {
-  "name": "onetake-video-engine",
+  "name": "frameglide",
   "version": "2.0.0",
-  "description": "Code-driven One-Take motion video engine powered by Remotion, Edge-TTS WordBoundary alignment, procedural Foley SFX, light-mode theme rotation, and an automated continuity QA oracle.",
+  "description": "FrameGlide — Code-driven continuous-camera motion video engine powered by Remotion, Edge-TTS WordBoundary alignment, procedural Foley SFX, light-mode theme rotation, and an automated continuity QA oracle.",
   "license": "MIT",
   "scripts": {
     "studio": "remotion studio",

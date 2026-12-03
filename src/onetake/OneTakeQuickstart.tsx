@@ -79,7 +79,7 @@ export const OneTakeQuickstart: React.FC<OneTakeQuickstartProps> = (props) => {
                   boxShadow: "0 14px 32px rgba(83, 58, 253, 0.24)",
                 }}
               >
-                ONETAKE ENGINE V2.0 · CONTINUOUS CAMERA
+                FRAMEGLIDE ENGINE · CONTINUOUS CAMERA
               </div>
 
               <div style={head}>
@@ -291,7 +291,7 @@ export const OneTakeQuickstart: React.FC<OneTakeQuickstartProps> = (props) => {
               MIT OPEN SOURCE · PRODUCTION READY
             </div>
             <div style={{ ...head, fontSize: 78, fontWeight: 900, color: palette.ink, lineHeight: 1.15 }}>
-              OneTake Video Engine · <span style={{ color: palette.primary }}>{pct}%</span>
+              FrameGlide Engine · <span style={{ color: palette.primary }}>{pct}%</span>
             </div>
             <div style={{ fontSize: 34, fontWeight: 700, color: palette.inkMuted }}>
               一镜到底连续摄影机 + 8 套浅色主题 + 拟音混音 + 自动质检官

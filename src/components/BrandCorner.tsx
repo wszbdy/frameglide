@@ -19,7 +19,7 @@ export const BrandCorner: React.FC<BrandCornerProps> = ({
   avatarAsset,
 }) => {
   const accent = accentColor ?? (isLight ? "#533AFD" : "#38BDF8");
-  const initials = (seriesName || "OT").slice(0, 2).toUpperCase();
+  const initials = (seriesName || "FG").slice(0, 2).toUpperCase();
 
   return (
     <div
@@ -89,7 +89,7 @@ export const BrandCorner: React.FC<BrandCornerProps> = ({
             fontFamily: "Consolas, monospace",
           }}
         >
-          {episodeNumber} · {subTag ?? "ONETAKE"}
+          {episodeNumber} · {subTag ?? "FRAMEGLIDE"}
         </span>
       </div>
     </div>

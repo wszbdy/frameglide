@@ -1,5 +1,5 @@
 ﻿"""
-Master one-click OneTake video builder:
+Master one-click FrameGlide video builder:
   script.json (+ optional assets) -> Edge-TTS audio & WordBoundary timeline
   -> Remotion continuous-camera render
   -> FFmpeg 3-bus audio master (Voice + Procedural SFX + Sidechain-Ducked BGM) & cover extraction
@@ -115,7 +115,7 @@ def main():
         )
 
     print(f"\n{'=' * 60}")
-    print("[SUCCESS] OneTake episode ready for upload!")
+    print("[SUCCESS] FrameGlide episode ready for upload!")
     print(f"  Video : {output_dir / 'final_OneTake.mp4'}")
     print(f"  Cover : {output_dir / 'cover.png'}")
     print(f"  QA    : {output_dir / 'qa_contact_sheet.jpg'}")
@@ -125,5 +125,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 

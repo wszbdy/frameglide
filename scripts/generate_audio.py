@@ -276,7 +276,7 @@ async def build_audio_timeline(episode_dir: Path) -> Path:
         "episodeId": script["episodeId"],
         "compositionId": script.get("compositionId", "OneTakeVideo"),
         "lightThemeId": script.get("lightThemeId"),
-        "seriesName": script.get("seriesName", "OneTake Studio"),
+        "seriesName": script.get("seriesName", "FrameGlide"),
         "episodeNumber": script.get("episodeNumber", "EP.01"),
         "title": script["title"],
         "subtitle": script.get("subtitle", ""),
@@ -309,4 +309,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

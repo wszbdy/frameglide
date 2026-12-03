@@ -2,9 +2,9 @@
   "episodeId": "demo-quickstart",
   "compositionId": "OneTakeQuickstart",
   "lightThemeId": "L4_stripe",
-  "seriesName": "OneTake Studio",
+  "seriesName": "FrameGlide",
   "episodeNumber": "EP.01",
-  "title": "OneTake Video Engine Quickstart",
+  "title": "FrameGlide Quickstart",
   "voice": "zh-CN-YunjianNeural",
   "voiceRate": "+13%",
   "voicePitch": "+0Hz",
@@ -19,9 +19,9 @@
       "id": "demo_01_hook",
       "type": "demo_hook",
       "theme": "light",
-      "narration": "欢迎使用 OneTake 代码视频引擎：告别翻PPT，从这一帧起全片一镜到底！",
+      "narration": "欢迎使用 FrameGlide 代码视频引擎：告别翻PPT，从这一帧起全片一镜到底！",
       "captions": [
-        "欢迎使用 **OneTake** 代码视频引擎",
+        "欢迎使用 **FrameGlide** 代码视频引擎",
         "告别翻 PPT，全片**一镜到底**！"
       ]
     },

@@ -1,8 +1,8 @@
-# OneTake Video Engine
+# FrameGlide
 
-**Code-driven, One-Take continuous-camera motion video engine** powered by **Remotion + Edge-TTS (`WordBoundary`) + Procedural Foley SFX + FFmpeg + Automated Continuity QA Oracle**.
+**Code-driven continuous-camera motion video engine** powered by **Remotion + Edge-TTS (`WordBoundary`) + Procedural Foley SFX + FFmpeg + Automated Continuity QA Oracle**.
 
-**一镜到底的程序化代码视频引擎** —— 告别“淡入淡出翻 PPT”，用单一连续空间摄影机、视觉承接光轨、8 套浅色杂志主题、程序化转场拟音与自动化连贯质检，一条命令将 JSON 脚本渲染为 `-14 LUFS` 广电级成片。
+**FrameGlide** 是一套面向开发者的**丝滑推镜一镜到底代码视频引擎** —— 告别“淡入淡出翻 PPT”，用单一连续空间摄影机、视觉承接光轨、8 套浅色杂志主题、程序化转场拟音与自动化连贯质检，一条命令将 JSON 脚本渲染为 `-14 LUFS` 广电级成片。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -10,7 +10,7 @@
 
 ## Core Architecture / 核心能力
 
-1. **Continuous One-Take Virtual Camera (`src/onetake/`)**
+1. **Continuous Virtual Camera (`src/onetake/`)**
    - Unified spatial world canvas where all beats coexist instead of cutting/fading to blank frames.
    - Deterministic camera curves (`whip_pan`, `zoom_push`, `arc_glide`) with half-beat anticipation, mid-flight zoom-out dip, and physical **Carry Conduit** rails + orbs linking Beat $N \to N+1$.
    - Velocity-coupled directional motion blur during fast sweeps, locking to **`0px` dead-still** inside reading windows so typography stays razor-sharp.
@@ -32,7 +32,7 @@
 ## Project Structure
 
 ```text
-onetake-video-engine/
+frameglide/
 ├── src/
 │   ├── onetake/
 │   │   ├── camera.ts            # Deterministic continuous camera math & layouts
