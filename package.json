@@ -1,0 +1,24 @@
+{
+  "name": "onetake-video-engine",
+  "version": "2.0.0",
+  "description": "Code-driven One-Take motion video engine powered by Remotion, Edge-TTS WordBoundary alignment, procedural Foley SFX, light-mode theme rotation, and an automated continuity QA oracle.",
+  "license": "MIT",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "build:demo": "python scripts/build_episode.py episodes/demo-quickstart",
+    "qa:demo": "python scripts/qa_verify.py episodes/demo-quickstart"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.290",
+    "@remotion/media-utils": "^4.0.290",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.290"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/web": "^0.0.166",
+    "typescript": "^5.7.3"
+  }
+}

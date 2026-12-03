@@ -1,0 +1,25 @@
+node_modules/
+dist/
+build/
+.remotion/
+public/episode/
+public/brand/
+
+# Generated media & temp artifacts
+episodes/*/audio/*.mp3
+episodes/*/audio/*.wav
+episodes/*/audio/timeline.json
+episodes/*/output/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets & OS
+.env
+.env.*
+.DS_Store
+Thumbs.db
+brand.json

@@ -1,0 +1,49 @@
+{
+  "episodeId": "demo-quickstart",
+  "compositionId": "OneTakeQuickstart",
+  "lightThemeId": "L4_stripe",
+  "seriesName": "OneTake Studio",
+  "episodeNumber": "EP.01",
+  "title": "OneTake Video Engine Quickstart",
+  "voice": "zh-CN-YunjianNeural",
+  "voiceRate": "+13%",
+  "voicePitch": "+0Hz",
+  "bgmStyle": "tech_pulse",
+  "sfxEnabled": true,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "coverTimeSec": 1.6,
+  "scenes": [
+    {
+      "id": "demo_01_hook",
+      "type": "demo_hook",
+      "theme": "light",
+      "narration": "欢迎使用 OneTake 代码视频引擎：告别翻PPT，从这一帧起全片一镜到底！",
+      "captions": [
+        "欢迎使用 **OneTake** 代码视频引擎",
+        "告别翻 PPT，全片**一镜到底**！"
+      ]
+    },
+    {
+      "id": "demo_02_compare",
+      "type": "demo_compare",
+      "theme": "light",
+      "narration": "镜头带着视觉轨道丝滑甩镜，高速移动自动加运动模糊，落位瞬间锁死清晰读字！",
+      "captions": [
+        "镜头带**视觉轨道**丝滑甩镜 + 运动模糊",
+        "落位瞬间**锁死静止**，文字锐利好读！"
+      ]
+    },
+    {
+      "id": "demo_03_proof",
+      "type": "demo_proof",
+      "theme": "light",
+      "narration": "搭配全自动转场拟音和连贯度质检官，一条命令就能渲染出电影级短片！",
+      "captions": [
+        "搭配全自动**转场拟音 SFX** 与质检官",
+        "一条命令，渲染电影级代码短片！"
+      ]
+    }
+  ]
+}

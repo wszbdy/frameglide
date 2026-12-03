@@ -1,0 +1,16 @@
+{
+  "brandName": "OneTake Studio",
+  "englishTag": "CODE-DRIVEN MOTION",
+  "visualMode": "all-light-daily-rotation",
+  "activeThemeId": "L4_stripe",
+  "lightRotationSchedule": [
+    "L1_claude",
+    "L2_editorial",
+    "L3_clay",
+    "L4_stripe",
+    "L5_mintlify",
+    "L6_miro",
+    "L7_apple",
+    "L8_blueprint"
+  ]
+}
