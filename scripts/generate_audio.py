@@ -140,7 +140,7 @@ def align_captions_with_word_boundaries(
     aligned: list[dict] = []
     for idx, line in enumerate(caption_lines):
         if idx == 0:
-            display_start = max(0, lead_in_ms + raw_starts[0] - CAPTION_ANTICIPATION_MS)
+            display_start = max(0, min(lead_in_ms, lead_in_ms + raw_starts[0] - CAPTION_ANTICIPATION_MS))
         else:
             # Switch cleanly right before this line's first spoken syllable
             target_switch = lead_in_ms + raw_starts[idx] - CAPTION_ANTICIPATION_MS
@@ -220,15 +220,28 @@ async def build_audio_timeline(episode_dir: Path) -> Path:
         mp3_path = audio_dir / mp3_name
 
         print(f"[TTS] ({idx + 1}/{len(scenes)}) Generating {mp3_name} ({voice}, {rate}, WordBoundary)...")
-        boundaries = await synthesize_scene(
-            text=narration,
-            voice=voice,
-            rate=rate,
-            pitch=pitch,
-            output_mp3=mp3_path,
-        )
-
-        audio_dur_sec = get_audio_duration_sec(mp3_path)
+        audio_dur_sec = 0.0
+        boundaries: list[dict] = []
+        for attempt in range(1, 4):
+            boundaries = await synthesize_scene(
+                text=narration,
+                voice=voice,
+                rate=rate,
+                pitch=pitch,
+                output_mp3=mp3_path,
+            )
+            audio_dur_sec = get_audio_duration_sec(mp3_path)
+            expected_sec = (
+                max((wb["offset"] + wb["duration"]) / 10_000_000 for wb in boundaries)
+                if boundaries
+                else 0.0
+            )
+            if audio_dur_sec >= max(0.5, expected_sec - 0.65):
+                break
+            print(
+                f"      [WARN] Truncated TTS stream detected (got {audio_dur_sec:.2f}s vs expected {expected_sec:.2f}s), retrying ({attempt}/3)..."
+            )
+            await asyncio.sleep(0.8)
         is_last = idx == len(scenes) - 1
         tail_sec = OUTRO_TAIL_SEC if is_last else SCENE_GAP_SEC
         total_scene_sec = SCENE_LEAD_IN_SEC + audio_dur_sec + tail_sec
@@ -263,6 +276,12 @@ async def build_audio_timeline(episode_dir: Path) -> Path:
 
         if scene.get("image"):
             enriched_scene["imageAsset"] = f"episode/images/{scene['image']}"
+
+        if scene.get("clip"):
+            enriched_scene["clipAsset"] = f"episode/clips/{scene['clip']}"
+
+        if scene.get("clips"):
+            enriched_scene["clipAssets"] = [f"episode/clips/{c}" for c in scene["clips"]]
 
         timeline_scenes.append(enriched_scene)
         current_frame += duration_frames

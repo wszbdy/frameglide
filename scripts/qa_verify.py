@@ -148,20 +148,26 @@ def measure_boundary_continuity(cap: cv2.VideoCapture, boundary_frame: int) -> d
     }
 
 
-def measure_reading_stillness(cap: cv2.VideoCapture, start_f: int, dur_f: int) -> dict:
-    """Verify reading window (58%-76% of beat, excluding subtitle zone) is rock-solid still."""
+def measure_reading_stillness(
+    cap: cv2.VideoCapture, start_f: int, dur_f: int, has_live_video: bool = False
+) -> dict:
+    """Verify reading window (58%-76% of beat, excluding subtitle zone) is rock-solid still.
+    When a beat embeds live screen-recording/camera footage, verify the outer camera frame & header
+    margins stay locked at 0px camera drift while the inner clip plays smoothly.
+    """
     f1 = read_frame_at_index(cap, start_f + int(dur_f * 0.58))
     f2 = read_frame_at_index(cap, start_f + int(dur_f * 0.67))
     f3 = read_frame_at_index(cap, start_f + int(dur_f * 0.76))
     if f1 is None or f2 is None or f3 is None:
         return {"score": 0.0, "meanDiff": 99.0, "holdFrame": None}
 
-    # Crop out bottom 17% (dynamic subtitle pill) & top 3% (progress bar) to measure content readability stability
-    def crop_body(img: np.ndarray) -> np.ndarray:
+    def crop_zone(img: np.ndarray) -> np.ndarray:
         h = img.shape[0]
+        if has_live_video:
+            return downscale_gray(img[int(h * 0.04) : int(h * 0.16), :])
         return downscale_gray(img[int(h * 0.04) : int(h * 0.82), :])
 
-    g1, g2, g3 = crop_body(f1), crop_body(f2), crop_body(f3)
+    g1, g2, g3 = crop_zone(f1), crop_zone(f2), crop_zone(f3)
     d12 = float(np.mean(np.abs(g2 - g1)))
     d23 = float(np.mean(np.abs(g3 - g2)))
     mean_diff = 0.5 * (d12 + d23)
@@ -226,7 +232,10 @@ def verify_episode(episode_dir: Path) -> dict:
     hold_results = []
     hold_thumbs = []
     for idx, sc in enumerate(scenes):
-        res = measure_reading_stillness(cap, int(sc["startFrame"]), int(sc["durationInFrames"]))
+        has_live = bool(sc.get("clip") or sc.get("clips") or sc.get("hasLiveVideo"))
+        res = measure_reading_stillness(
+            cap, int(sc["startFrame"]), int(sc["durationInFrames"]), has_live_video=has_live
+        )
         hold_results.append(
             {"beat": idx + 1, "id": sc["id"], "stillnessScore": res["score"], "meanDiff": res["meanDiff"]}
         )

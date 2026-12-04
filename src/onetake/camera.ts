@@ -83,8 +83,8 @@ export function generateSpatialLayout(
   count: number,
   frameWidth = 1920,
   frameHeight = 1080,
-  gutterX = 280,
-  gutterY = 240
+  gutterX = 140,
+  gutterY = 90
 ): BeatCameraPose[] {
   const stepX = frameWidth + gutterX;
   const stepY = frameHeight + gutterY;
@@ -94,14 +94,17 @@ export function generateSpatialLayout(
 
   for (let i = 0; i < count; i++) {
     let transition: TransitionStyle = "whip_pan";
+    let zoomDip = 0.85;
     if (i > 0) {
-      // Rhythmic path: Right -> Down -> Right -> Up/Right (keeps spatial variety high)
       if (i % 2 === 1) {
         cx += stepX;
         transition = i === 1 ? "whip_pan" : "arc_glide";
+        zoomDip = 0.85;
       } else {
+        cx += Math.round(stepX * 0.35);
         cy += stepY;
-        transition = i === 2 ? "zoom_push" : "whip_pan";
+        transition = "whip_pan";
+        zoomDip = 0.80;
       }
     }
     poses.push({
@@ -111,7 +114,7 @@ export function generateSpatialLayout(
       rotateDeg: 0,
       transition,
       transitionFrames: 20,
-      zoomDip: 0.86,
+      zoomDip,
     });
   }
   return poses;

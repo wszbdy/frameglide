@@ -229,7 +229,8 @@ export const OneTakeStage: React.FC<OneTakeStageProps> = ({
             const isNearby = Math.abs(idx - cam.activeBeatIndex) <= 1;
             if (!isNearby) return null;
 
-            const localFrame = Math.max(0, frame - beat.startFrame);
+            const anticipation = idx > 0 ? 14 : 0;
+            const localFrame = Math.max(0, frame - (beat.startFrame - anticipation));
             return (
               <div
                 key={beat.id}

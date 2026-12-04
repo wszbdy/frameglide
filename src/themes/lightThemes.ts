@@ -129,7 +129,7 @@ export const LIGHT_THEMES: Record<string, LightThemeSpec> = {
     code: "L5 · MINTLIFY CRISP",
     name: "Mintlify 清透绿",
     source: "open-design/mintlify",
-    bgHook: "radial-gradient(circle at 50% 0%, rgba(24,226,153,0.18) 0%, #FFFFFF 55%)",
+    bgHook: "radial-gradient(circle at 50% 0%, #DFFBEF 0%, #F4FCF9 48%, #FFFFFF 100%)",
     bgBody: "#F7FBF9",
     bgAlt: "#FFFFFF",
     bgOutro: "#F7FBF9",

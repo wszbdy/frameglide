@@ -17,11 +17,12 @@ from pathlib import Path
 
 
 def stage_public_assets(project_root: Path, episode_dir: Path) -> None:
-    """Copy episode images & audio into public/episode/ so Remotion staticFile() resolves cleanly."""
+    """Copy episode images, live/screen-recorded clips & audio into public/episode/ for staticFile()."""
     public_ep = project_root / "public" / "episode"
     if public_ep.exists():
         shutil.rmtree(public_ep)
     (public_ep / "images").mkdir(parents=True, exist_ok=True)
+    (public_ep / "clips").mkdir(parents=True, exist_ok=True)
     (public_ep / "audio").mkdir(parents=True, exist_ok=True)
 
     src_images = episode_dir / "images"
@@ -29,6 +30,12 @@ def stage_public_assets(project_root: Path, episode_dir: Path) -> None:
         for f in src_images.iterdir():
             if f.is_file():
                 shutil.copy2(f, public_ep / "images" / f.name)
+
+    src_clips = episode_dir / "clips"
+    if src_clips.exists():
+        for f in src_clips.iterdir():
+            if f.is_file():
+                shutil.copy2(f, public_ep / "clips" / f.name)
 
     src_audio = episode_dir / "audio"
     if src_audio.exists():
@@ -116,7 +123,7 @@ def main():
 
     print(f"\n{'=' * 60}")
     print("[SUCCESS] FrameGlide episode ready for upload!")
-    print(f"  Video : {output_dir / 'final_OneTake.mp4'}")
+    print(f"  Video : {output_dir / 'final_video.mp4'}")
     print(f"  Cover : {output_dir / 'cover.png'}")
     print(f"  QA    : {output_dir / 'qa_contact_sheet.jpg'}")
     print(f"  Copy  : {output_dir / 'post_copy.md'}")

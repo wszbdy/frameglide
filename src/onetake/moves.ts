@@ -63,3 +63,24 @@ export function barGrow(
   const eased = 1 - Math.pow(1 - t, 3);
   return targetPct * eased;
 }
+
+/**
+ * Keynote-style vertical slot-machine text/element wipe.
+ * Crisp upward reveal that locks solidly at 0px offset for reading stillness.
+ */
+export function slotWipeStyle(
+  fps: number,
+  localFrame: number,
+  delayFrames = 0
+): { opacity: number; transform: string } {
+  const p = spring({
+    fps,
+    frame: Math.max(0, localFrame - delayFrames),
+    config: { damping: 18, stiffness: 210, mass: 0.75 },
+  });
+  const yPct = (1 - p) * 105;
+  return {
+    opacity: Math.min(1, p * 1.4),
+    transform: `translate3d(0, ${yPct.toFixed(2)}%, 0)`,
+  };
+}

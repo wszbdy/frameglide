@@ -1,7 +1,7 @@
 {
   "name": "frameglide",
-  "version": "2.0.0",
-  "description": "FrameGlide — Code-driven continuous-camera motion video engine powered by Remotion, Edge-TTS WordBoundary alignment, procedural Foley SFX, light-mode theme rotation, and an automated continuity QA oracle.",
+  "version": "2.5.0",
+  "description": "FrameGlide — Code-driven continuous-camera & hybrid live-footage motion video engine powered by Remotion, Keynote device mockups, Edge-TTS WordBoundary alignment, procedural Foley SFX, and an automated continuity QA oracle.",
   "license": "MIT",
   "scripts": {
     "studio": "remotion studio",
