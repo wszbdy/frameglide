@@ -9,7 +9,7 @@
  * - Reading-window dead-still lock: camera locks 100% stationary during reading holds so text is razor-sharp.
  */
 
-export type TransitionStyle = "whip_pan" | "zoom_push" | "arc_glide";
+export type TransitionStyle = "whip_pan" | "zoom_push" | "arc_glide" | "zoom_blur";
 
 export interface BeatCameraPose {
   /** World-space center X of this beat's 1920x1080 frame (in pixels). */
@@ -26,6 +26,8 @@ export interface BeatCameraPose {
   transitionFrames?: number;
   /** Mid-flight zoom multiplier dip for whip_pan / arc_glide (default 0.87). */
   zoomDip?: number;
+  /** Peak radial zoom-blur strength in px for zoom_blur (default 80). */
+  zoomBlurAmount?: number;
 }
 
 export interface CameraBeatTiming {
@@ -43,6 +45,8 @@ export interface CameraState {
   speedNorm: number;
   /** Recommended Gaussian/directional motion blur in px (strictly 0 during reading holds). */
   blurPx: number;
+  /** True radial zoom-blur strength in px (0 unless inside a zoom_blur transition). */
+  zoomBlurPx: number;
   /** Active beat index (nearest/current beat). */
   activeBeatIndex: number;
   /** If currently transitioning from beat i -> i+1, progress in (0..1); otherwise -1. */
@@ -135,6 +139,7 @@ export function evaluateCamera(
       rotateDeg: 0,
       speedNorm: 0,
       blurPx: 0,
+      zoomBlurPx: 0,
       activeBeatIndex: 0,
       transitionIndex: -1,
       transitionProgress: 0,
@@ -173,6 +178,12 @@ export function evaluateCamera(
       let zoom = z0 + (z1 - z0) * e;
       let rotateDeg = r0 + (r1 - r0) * e;
 
+      // Compute instantaneous velocity curve for motion blur (peaks smoothly mid-whip, 0 at ends)
+      let speedNorm = Math.pow(bell, 1.6);
+      let blurPx = speedNorm > 0.08 ? Number((speedNorm * 3.2).toFixed(2)) : 0;
+      let zoomBlurPx = 0;
+      let activeBeatIndex = u < 0.5 ? i - 1 : i;
+
       if (style === "whip_pan") {
         // Pull back subtly mid-pan to reveal the visual carry corridor, then punch cleanly in
         const dip = next.pose.zoomDip ?? 0.86;
@@ -190,11 +201,24 @@ export function evaluateCamera(
         y += arcOffset;
         const dip = next.pose.zoomDip ?? 0.88;
         zoom *= 1 - (1 - dip) * bell;
+      } else if (style === "zoom_blur") {
+        // True radial zoom-blur hard cut: the picture stays locked on the
+        // outgoing beat, smears radially to a peak exactly at the beat
+        // boundary, then hard-cuts to the incoming beat as the blur clears.
+        // No camera travel — the blur itself is the transition.
+        const cutU = leadFrames / Math.max(1, dur);
+        const pastCut = u >= cutU;
+        x = pastCut ? x1 : x0;
+        y = pastCut ? y1 : y0;
+        rotateDeg = pastCut ? r1 : r0;
+        // Small scale punch only; the radial blur does the work.
+        zoom = (pastCut ? z1 : z0) * (1 + 0.06 * bell);
+        const maxAmount = next.pose.zoomBlurAmount ?? 80;
+        zoomBlurPx = Math.round(maxAmount * bell);
+        blurPx = 0;
+        speedNorm = bell;
+        activeBeatIndex = pastCut ? i : i - 1;
       }
-
-      // Compute instantaneous velocity curve for motion blur (peaks smoothly mid-whip, 0 at ends)
-      const speedNorm = Math.pow(bell, 1.6);
-      const blurPx = speedNorm > 0.08 ? Number((speedNorm * 3.2).toFixed(2)) : 0;
 
       return {
         x,
@@ -203,7 +227,8 @@ export function evaluateCamera(
         rotateDeg,
         speedNorm,
         blurPx,
-        activeBeatIndex: u < 0.5 ? i - 1 : i,
+        zoomBlurPx,
+        activeBeatIndex,
         transitionIndex: i - 1,
         transitionProgress: u,
         isReadingStill: false,
@@ -229,6 +254,7 @@ export function evaluateCamera(
     rotateDeg: active.pose.rotateDeg ?? 0,
     speedNorm: 0,
     blurPx: 0,
+    zoomBlurPx: 0,
     activeBeatIndex: activeIdx,
     transitionIndex: -1,
     transitionProgress: 0,

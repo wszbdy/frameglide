@@ -4,6 +4,7 @@ import { resolveLightTheme } from "../themes/lightThemes";
 import { TimedCaption } from "../types";
 import { OneTakeBeatConfig, OneTakeStage } from "./OneTakeStage";
 import { barGrow, countUp, slideInStyle } from "./moves";
+import { TransitionStyle } from "./camera";
 
 export interface QuickstartSceneData {
   id: string;
@@ -16,6 +17,12 @@ export interface QuickstartSceneData {
   audioFile: string;
   audioDurationSec: number;
   timedCaptions: TimedCaption[];
+  /** Transition style used when arriving AT this scene (e.g. "zoom_blur"). */
+  transition?: TransitionStyle;
+  /** Optional custom transition duration in frames for this scene's arrival. */
+  transitionFrames?: number;
+  /** Peak radial zoom-blur strength in px when transition is zoom_blur. */
+  zoomBlurAmount?: number;
 }
 
 export interface OneTakeQuickstartProps {
@@ -47,6 +54,9 @@ export const OneTakeQuickstart: React.FC<OneTakeQuickstartProps> = (props) => {
         audioDelayFrames: scene.audioDelayFrames,
         audioFile: scene.audioFile,
         timedCaptions: scene.timedCaptions,
+        transition: scene.transition,
+        transitionFrames: scene.transitionFrames,
+        zoomBlurAmount: scene.zoomBlurAmount,
         render: (f) => {
           const head = slideInStyle(fps, f, 0, 0, 26);
           const c1 = slideInStyle(fps, f, 10, -28, 0);
@@ -157,6 +167,9 @@ export const OneTakeQuickstart: React.FC<OneTakeQuickstartProps> = (props) => {
         audioDelayFrames: scene.audioDelayFrames,
         audioFile: scene.audioFile,
         timedCaptions: scene.timedCaptions,
+        transition: scene.transition,
+        transitionFrames: scene.transitionFrames,
+        zoomBlurAmount: scene.zoomBlurAmount,
         render: (f) => {
           const head = slideInStyle(fps, f, 2, 0, 20);
           const b1 = barGrow(f, 94, 14, 38);
@@ -258,6 +271,9 @@ export const OneTakeQuickstart: React.FC<OneTakeQuickstartProps> = (props) => {
       audioDelayFrames: scene.audioDelayFrames,
       audioFile: scene.audioFile,
       timedCaptions: scene.timedCaptions,
+      transition: scene.transition,
+      transitionFrames: scene.transitionFrames,
+      zoomBlurAmount: scene.zoomBlurAmount,
       render: (f) => {
         const head = slideInStyle(fps, f, 2, 0, 22);
         const pct = Math.round(countUp(f, 0, 100, 8, 36));

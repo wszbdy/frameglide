@@ -2,11 +2,13 @@ import React from "react";
 import {
   AbsoluteFill,
   Audio,
+  HtmlInCanvas,
   Sequence,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { zoomBlur } from "@remotion/effects/zoom-blur";
 import { BrandCorner } from "../components/BrandCorner";
 import { SubtitleBar } from "../components/SubtitleBar";
 import { LightThemeSpec } from "../themes/lightThemes";
@@ -14,6 +16,7 @@ import { TimedCaption } from "../types";
 import {
   BeatCameraPose,
   CameraBeatTiming,
+  TransitionStyle,
   evaluateCamera,
   generateSpatialLayout,
 } from "./camera";
@@ -26,6 +29,12 @@ export interface OneTakeBeatConfig {
   audioFile?: string;
   timedCaptions: TimedCaption[];
   pose?: BeatCameraPose;
+  /** Transition style used when arriving AT this beat (overrides the auto layout). */
+  transition?: TransitionStyle;
+  /** Optional custom transition duration in frames for this beat's arrival. */
+  transitionFrames?: number;
+  /** Peak radial zoom-blur strength in px when transition is zoom_blur. */
+  zoomBlurAmount?: number;
   hideCornerBadge?: boolean;
   render: (beatLocalFrame: number, isActive: boolean) => React.ReactNode;
 }
@@ -145,7 +154,13 @@ export const OneTakeStage: React.FC<OneTakeStageProps> = ({
   const cameraBeats: CameraBeatTiming[] = beats.map((b, i) => ({
     startFrame: b.startFrame,
     durationInFrames: b.durationInFrames,
-    pose: b.pose ?? autoPoses[i],
+    pose: {
+      ...autoPoses[i],
+      ...(b.pose ?? {}),
+      ...(b.transition ? { transition: b.transition } : {}),
+      ...(b.transitionFrames ? { transitionFrames: b.transitionFrames } : {}),
+      ...(b.zoomBlurAmount ? { zoomBlurAmount: b.zoomBlurAmount } : {}),
+    },
   }));
 
   const cam = evaluateCamera(frame, cameraBeats);
@@ -183,16 +198,7 @@ export const OneTakeStage: React.FC<OneTakeStageProps> = ({
   const bgWidth = Math.max(...xs) - Math.min(...xs) + width + pad * 2;
   const bgHeight = Math.max(...ys) - Math.min(...ys) + height + pad * 2;
 
-  return (
-    <AbsoluteFill style={{ background: palette.bgHook, overflow: "hidden" }}>
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          filter: cam.blurPx > 0 ? `blur(${cam.blurPx}px)` : "none",
-          willChange: "transform, filter",
-        }}
-      >
+  const worldLayer = (
         <div
           style={{
             position: "absolute",
@@ -248,7 +254,41 @@ export const OneTakeStage: React.FC<OneTakeStageProps> = ({
             );
           })}
         </div>
-      </div>
+  );
+
+  return (
+    <AbsoluteFill style={{ background: palette.bgHook, overflow: "hidden" }}>
+      {cam.zoomBlurPx > 0 ? (
+        <div style={{ position: "absolute", inset: 0 }}>
+          <HtmlInCanvas
+            width={width}
+            height={height}
+            effects={[zoomBlur({ amount: cam.zoomBlurPx, center: [0.5, 0.5], samples: 24 })]}
+            style={{ position: "absolute", inset: 0 }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                willChange: "transform, filter",
+              }}
+            >
+              {worldLayer}
+            </div>
+          </HtmlInCanvas>
+        </div>
+      ) : (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            filter: cam.blurPx > 0 ? `blur(${cam.blurPx}px)` : "none",
+            willChange: "transform, filter",
+          }}
+        >
+          {worldLayer}
+        </div>
+      )}
 
       {!activeBeat?.hideCornerBadge && (
         <BrandCorner

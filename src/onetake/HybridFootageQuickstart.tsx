@@ -10,6 +10,7 @@ import {
   PhoneMockupFrame,
 } from "./footage";
 import { slideInStyle, slotWipeStyle } from "./moves";
+import { TransitionStyle } from "./camera";
 
 export interface HybridQuickstartSceneData {
   id: string;
@@ -27,6 +28,12 @@ export interface HybridQuickstartSceneData {
   audioFile: string;
   audioDurationSec: number;
   timedCaptions: TimedCaption[];
+  /** Transition style used when arriving AT this scene (e.g. "zoom_blur"). */
+  transition?: TransitionStyle;
+  /** Optional custom transition duration in frames for this scene's arrival. */
+  transitionFrames?: number;
+  /** Peak radial zoom-blur strength in px when transition is zoom_blur. */
+  zoomBlurAmount?: number;
 }
 
 export interface HybridFootageQuickstartProps {
@@ -58,6 +65,9 @@ export const HybridFootageQuickstart: React.FC<HybridFootageQuickstartProps> = (
         audioDelayFrames: scene.audioDelayFrames,
         audioFile: scene.audioFile,
         timedCaptions: scene.timedCaptions,
+        transition: scene.transition,
+        transitionFrames: scene.transitionFrames,
+        zoomBlurAmount: scene.zoomBlurAmount,
         render: (f) => {
           const wipe = slotWipeStyle(fps, f, 2);
           const sub = slideInStyle(fps, f, 10, -24, 0);
@@ -167,6 +177,9 @@ export const HybridFootageQuickstart: React.FC<HybridFootageQuickstartProps> = (
         audioDelayFrames: scene.audioDelayFrames,
         audioFile: scene.audioFile,
         timedCaptions: scene.timedCaptions,
+        transition: scene.transition,
+        transitionFrames: scene.transitionFrames,
+        zoomBlurAmount: scene.zoomBlurAmount,
         render: (f) => {
           const head = slotWipeStyle(fps, f, 2);
           const clipList = scene.clipAssets ?? [];
@@ -231,6 +244,9 @@ export const HybridFootageQuickstart: React.FC<HybridFootageQuickstartProps> = (
       audioDelayFrames: scene.audioDelayFrames,
       audioFile: scene.audioFile,
       timedCaptions: scene.timedCaptions,
+      transition: scene.transition,
+      transitionFrames: scene.transitionFrames,
+      zoomBlurAmount: scene.zoomBlurAmount,
       hideCornerBadge: true,
       render: (f) => {
         const clipList = scene.clipAssets ?? [];
