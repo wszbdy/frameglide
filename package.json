@@ -1,12 +1,13 @@
 {
   "name": "frameglide",
-  "version": "2.5.0",
-  "description": "FrameGlide — Code-driven continuous-camera & hybrid live-footage motion video engine powered by Remotion, Keynote device mockups, Edge-TTS WordBoundary alignment, procedural Foley SFX, and an automated continuity QA oracle.",
+  "version": "3.0.0",
+  "description": "FrameGlide — Code-driven continuous-camera, WebGL zoom-blur, Keynote device mockups & cursor-annotated editorial video engine powered by Remotion, Edge-TTS WordBoundary, procedural Foley SFX, and an automated QA oracle.",
   "license": "MIT",
   "scripts": {
     "studio": "remotion studio",
     "typecheck": "tsc --noEmit",
     "build:demo": "python scripts/build_episode.py episodes/demo-quickstart",
+    "build:editorial": "python scripts/build_episode.py episodes/demo-editorial-briefing",
     "qa:demo": "python scripts/qa_verify.py episodes/demo-quickstart"
   },
   "dependencies": {

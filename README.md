@@ -1,46 +1,43 @@
 # FrameGlide
 
-**Code-driven continuous-camera & hybrid live-footage motion video engine** powered by **Remotion + Keynote Device Mockups + Edge-TTS (`WordBoundary`) + Procedural Foley SFX + FFmpeg + Automated Continuity QA Oracle**.
+**Code-driven continuous-camera, WebGL radial zoom-blur, Keynote device mockups & cursor-annotated editorial video engine** powered by **Remotion + `@remotion/effects` + Edge-TTS (`WordBoundary`) + Procedural Foley SFX + FFmpeg + Automated Continuity QA Oracle**.
 
-**FrameGlide** 是一套面向开发者的**一镜到底 + 实拍/录屏混排代码视频引擎** —— 告别“淡入淡出翻 PPT”与“全屏生硬录屏”，通过单一连续空间摄影机、发布会级设备容器（Mac 悬浮窗 / 手机挖孔壳 / 自动局部推镜 / 斜切反色双屏对比）、8 套浅色杂志主题、程序化转场拟音与自动化连贯质检，一条命令将 JSON 脚本与原始视频素材合成为 `-14 LUFS` 广电级成片。
+**FrameGlide** 是一套面向技术解说与产品发布会的**代码驱动动态视频引擎** —— 融合单一连续空间摄影机、WebGL 真径向缩放模糊硬切（`zoom_blur`）、发布会级实拍/录屏设备容器（`v2.5`）、以及高信息密度**截图叠层拼贴与鼠标划词点读简报系统（`v3.0`）**，一条命令将 JSON 脚本与截图/录屏素材渲染为 `-14 LUFS` 广电级成片。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
 
-## What's New in v2.5 — Hybrid Live Footage & Keynote Mockup Suite
+## What's New in v3.0 — Editorial Screenshot Placement, Cursor-Driven Text Highlighting & Dual-Mode Briefing UI
 
-Drop raw screen recordings (`.mp4` / `.webm`) or camera hands-on clips into `episodes/<your-episode>/clips/` and reference `"clip"` or `"clips"` in `script.json` — FrameGlide automatically stages, decodes (`<OffthreadVideo>`), and frames them inside launch-film containers (`src/onetake/footage.tsx`):
+Tech explainers frequently need to show dense primary sources (specifications, bills, research papers, GitHub repos, social announcements) without forcing viewers to squint at tiny English screenshots. `src/onetake/editorial.tsx` introduces an end-to-end editorial briefing toolkit:
 
-- **`<MacWindowMockup>`**: Floating 2.5D window bezel with traffic-light chrome, live status pill, diffused elevation shadow, and edge-anchored **`<FloatingCalloutPills>`**.
-- **`<ZoomSpotlight>`**: Timed smooth zoom-in pan magnifier (`xPct`, `yPct`, `scale`) that focuses onto small terminal or UI regions so mobile viewers can read every line effortlessly.
-- **`<PhoneMockupFrame>` & `<DeviceCarouselTrack>`**: Punch-hole mobile bezel frames and 3-up / 5-up horizontal conveyor tracks with automatic center hero scale-up and bilingual captions.
-- **`<DiagonalSplitStage>`**: Sharp diagonal daylight/AMOLED split-screen with pixel-accurate cross-boundary black/white inverted typography for side-by-side `Before vs. After` or `Light vs. Dark` comparisons.
-- **`slotWipeStyle` (`src/onetake/moves.ts`)**: Crisp vertical slot-machine text reveal that locks solidly for reading stillness.
-- **Live-Footage-Aware QA & TTS Resilience**: Automatic Edge-TTS stream truncation detection/retry, zero-gap opening subtitle anchoring, and outer-margin camera-lock verification when live video clips are playing inside a beat.
+- **`<AnimatedCursor>` (Arrow ⇄ I-Beam ⇄ Hand Choreography)**: Oversized (`1.45x` mobile-readable) high-contrast vector cursor with crisp white outer halo, elevation shadow, click pulse ring, linear drag velocity during text selection, and quintic easing between targets.
+- **`<PaperDocumentStage>` & `<ScreenshotAnnotator>` (Cursor-Driven Clause Pointing & Callouts)**:
+  - **2.5D Dive-In & Pull-Back**: Smoothly pushes into a tilted physical document sheet during clause reading, then settles back to full-sheet framing.
+  - **Multi-Layer Text Markup**: Draws emerald anchor underlines on key nouns, sweeps warm-yellow highlighter strips (`#FCE883 → #F7D74C`) left-to-right in exact sync with the `ibeam` cursor, slams a **crimson Chinese takeaway stamp (`<VerdictStampBadge>`)**, and glides the `arrow` cursor to a secondary clause to pop out a **floating dark cyber-terminal telemetry card (`<FloatingAuditCard>`)**.
+  - **Universal Real-Screenshot Mode**: Pass any real `.png`/`.jpg`/`.mp4` into `<ScreenshotAnnotator>` with normalized `{ xPct, yPct, wPct, hPct, verdictText }` regions — cursor waypoints and multiply-blended yellow marker sweeps are generated automatically.
+- **`<StackedScreenshotCollage>`**: Pairs an origin mechanism card via an animated dashed Bezier connector with a red-bounded target zone holding staggered Z-index dark & light browser windows and an angled gate stamp across their seam.
+- **`<SocialQuoteCutout>`**: Frames social/official statements inside a tilted card topped by a `#0F1317` dark audio-waveform alert header + yellow speaker badge, replacing tiny body text with a full-width warm-yellow highlighted takeaway.
+- **`<DualConsoleSplitBoard>`**: Matte obsidian (`#0D1113`) dual-pane console pairing a framed dark repository screenshot on the left with a live octagonal node-topology graph and cursor-hovered action button on the right.
+- **Editorial Chrome, Palette & Tactile Foley**: Added `L9_editorial_paper` (`#F4F1EA` warm cream paper + `#108A68` emerald + `#D93829` alert crimson), `<ViewfinderCropMarks>` (`┌ ┐ └ ┘`), `<EyebrowHeader>`, `<MaskingTapeBadge>`, plus procedural **felt-marker brush swipes & trackpad micro-clicks** in `scripts/postprocess_ffmpeg.py`.
 
 ---
 
-## Core Architecture / 核心能力
+## Camera Transitions (`whip_pan` · `arc_glide` · `zoom_push` · `zoom_blur`)
 
-1. **Continuous Virtual Camera (`src/onetake/camera.ts`, `OneTakeStage.tsx`)**
-   - Unified spatial world canvas where all beats coexist instead of cutting/fading to blank frames.
-   - Deterministic camera curves (`whip_pan`, `zoom_push`, `arc_glide`) with half-beat anticipation, pre-warmed incoming beats, mid-flight zoom-out dip, and physical **Carry Conduit** rails + orbs linking Beat $N \to N+1$.
-   - Velocity-coupled directional motion blur during fast sweeps, locking to **`0px` dead-still** inside reading windows so typography stays razor-sharp.
-2. **Keynote Footage & Device Containers (`src/onetake/footage.tsx`)**
-   - Seamlessly blends real `.mp4`/`.webm` screen recordings, camera hands-on shots, static screenshots, and interactive React graphics on the same continuous canvas.
-3. **8 Light-Mode Editorial Palettes (`src/themes/lightThemes.ts`)**
-   - Built-in rotatable light-mode theme system: `L1_claude`, `L2_editorial`, `L3_clay`, `L4_stripe`, `L5_mintlify`, `L6_miro`, `L7_apple`, `L8_blueprint`.
-4. **WordBoundary Millisecond Subtitle Sync (`scripts/generate_audio.py`)**
-   - Uses `edge-tts` `WordBoundary` events + character-level `SequenceMatcher` alignment (`-45ms` visual anticipation) + automatic stream integrity retry — zero drift across numbers, percentages, and bilingual terms.
-5. **3-Bus Studio Audio & Procedural Foley SFX (`scripts/postprocess_ffmpeg.py`)**
-   - Procedurally synthesizes copyright-free **opening impact**, **whip-pan airy whooshes** synced to beat boundaries, and **tactile card reveal pops** (`numpy` + `scipy`), mixed with EQ/compressed voice and sidechain-ducked 120 BPM electronic BGM → `-14 LUFS` H.264 `faststart` MP4 + automatic `cover.png`.
-6. **Automated Continuity, Readability & Audio QA Oracle (`scripts/qa_verify.py`)**
-   - Audits every rendered video automatically after build:
-     - **Boundary Carry Score (`0.00–1.00`)**: optical-flow continuity & zero blank-frame dip guard.
-     - **Reading-Window Stillness (`0.00–1.00`)**: verifies camera & typography stay dead-still while read (even when live video clips play inside device containers).
-     - **Audio Peak Headroom**: verifies zero clipping (`max_volume <= -0.4 dB`).
-     - **Visual Contact Sheet (`qa_contact_sheet.jpg`)**: stitches all reading holds (Row 1) + mid-sweep camera frames (Row 2) for instant visual review.
+Set `"transition"` per scene in `script.json`:
+- **`"whip_pan"` / `"arc_glide"` / `"zoom_push"`**: Continuous spatial world-canvas camera moves with mid-flight zoom dip, velocity blur, and glowing **Carry Conduit** rails.
+- **`"zoom_blur"`**: True WebGL radial zoom-blur hard cut (`@remotion/effects` `zoomBlur` via `HtmlInCanvas`), peaking right on the beat boundary while keeping screen-space HUD (`BrandCorner`, `SubtitleBar`, progress bar) razor-sharp. Configure with `"transitionFrames"` (default `20`) and `"zoomBlurAmount"` (default `80`).
+
+---
+
+## Keynote Live-Footage & Device Containers (v2.5 · `src/onetake/footage.tsx`)
+
+Drop raw `.mp4` / `.webm` clips into `episodes/<your-episode>/clips/` and reference `"clip"` or `"clips"` in `script.json`:
+- **`<MacWindowMockup>` + `<ZoomSpotlight>` + `<FloatingCalloutPills>`**: 2.5D window bezel with timed auto-zoom pan onto small CLI/UI regions.
+- **`<PhoneMockupFrame>` & `<DeviceCarouselTrack>`**: Punch-hole mobile bezels and 3-up horizontal conveyor lineups.
+- **`<DiagonalSplitStage>`**: Sharp diagonal daylight/AMOLED split-screen with pixel-accurate cross-boundary inverted typography.
 
 ---
 
@@ -50,27 +47,29 @@ Drop raw screen recordings (`.mp4` / `.webm`) or camera hands-on clips into `epi
 frameglide/
 ├── src/
 │   ├── onetake/
-│   │   ├── camera.ts                    # Deterministic continuous camera math & layouts
-│   │   ├── moves.ts                     # Motion primitives (snapPop, slideInStyle, slotWipeStyle, countUp, barGrow)
-│   │   ├── footage.tsx                  # v2.5 Keynote mockups, ZoomSpotlight, Carousel & DiagonalSplitStage
-│   │   ├── OneTakeStage.tsx             # Unified world canvas + CarryRailsLayer + screen-space HUD
-│   │   ├── OneTakeQuickstart.tsx        # Clean 3-beat 16:9 typography quickstart composition
-│   │   └── HybridFootageQuickstart.tsx  # v2.5 3-beat hybrid live-clip & mockup showcase composition
+│   │   ├── camera.ts                       # Continuous camera math + zoom_blur radial transition state
+│   │   ├── moves.ts                        # Motion primitives (snapPop, slideInStyle, slotWipeStyle, countUp, barGrow)
+│   │   ├── footage.tsx                     # v2.5 Keynote mockups, ZoomSpotlight, Carousel & DiagonalSplitStage
+│   │   ├── editorial.tsx                   # v3.0 AnimatedCursor, PaperDocumentStage, ScreenshotAnnotator, Collage & Console
+│   │   ├── OneTakeStage.tsx                # Unified world canvas + HtmlInCanvas zoomBlur + screen-space HUD
+│   │   ├── OneTakeQuickstart.tsx           # Clean 3-beat 16:9 typography quickstart composition
+│   │   ├── HybridFootageQuickstart.tsx     # v2.5 3-beat hybrid live-clip & mockup showcase composition
+│   │   └── EditorialBriefingQuickstart.tsx # v3.0 4-beat cursor-highlight & screenshot collage composition
 │   ├── themes/
-│   │   └── lightThemes.ts               # 8 rotatable light-mode design palettes (L1–L8)
+│   │   └── lightThemes.ts                  # 9 rotatable editorial & light-mode palettes (L1–L9)
 │   ├── components/
-│   │   ├── BrandCorner.tsx              # Screen-space corner badge
-│   │   └── SubtitleBar.tsx              # WordBoundary-synced rich subtitle pill
+│   │   ├── BrandCorner.tsx                 # Screen-space corner badge
+│   │   └── SubtitleBar.tsx                 # WordBoundary-synced rich subtitle pill
 │   ├── Root.tsx
 │   └── index.ts
 ├── scripts/
-│   ├── build_episode.py                 # 4-stage master pipeline (TTS -> Stage images/clips -> Render -> FFmpeg -> QA)
-│   ├── generate_audio.py                # Edge-TTS WordBoundary timeline builder + clip asset resolver
-│   ├── postprocess_ffmpeg.py            # 3-bus audio master + procedural Foley SFX + cover extractor
-│   └── qa_verify.py                     # Continuity / stillness / audio QA oracle + contact sheet
+│   ├── build_episode.py                    # 4-stage master pipeline (TTS -> Stage images/clips -> Render -> FFmpeg -> QA)
+│   ├── generate_audio.py                   # Edge-TTS WordBoundary timeline builder + clip/image asset resolver
+│   ├── postprocess_ffmpeg.py               # 3-bus audio master + whoosh/pop/marker/click Foley SFX + cover extractor
+│   └── qa_verify.py                        # Continuity / stillness / audio QA oracle + contact sheet
 ├── episodes/
-│   └── demo-quickstart/
-│       └── script.json                  # Ready-to-render 16:9 example script
+│   ├── demo-quickstart/script.json
+│   └── demo-editorial-briefing/script.json # v3.0 4-beat showcase (including cursor highlight + zoom_blur)
 ├── brand.example.json
 ├── package.json
 └── requirements.txt
@@ -80,38 +79,27 @@ frameglide/
 
 ## Quick Start / 快速上手
 
-### Prerequisites
-- **Node.js** `>= 18` & **npm**
-- **Python** `>= 3.10`
-- **FFmpeg** & **FFprobe** on `PATH`
-
-### Install
 ```bash
 npm install
 pip install -r requirements.txt
-```
 
-### Build the Quickstart Demo (Full 4-Stage Pipeline)
-```bash
+# Typecheck
+npm run typecheck
+
+# Render the v3.0 Editorial Cursor-Highlight & Screenshot Collage showcase
+npm run build:editorial
+
+# Or render the classic quickstart demo
 npm run build:demo
-# Equivalent to:
-# python scripts/build_episode.py episodes/demo-quickstart
-```
 
-### Embedding Real Screen Recordings or Camera Clips (v2.5)
-1. Place raw `.mp4` / `.webm` clips inside `episodes/<your-episode>/clips/` (e.g. `terminal.mp4`, `phone_light.mp4`, `phone_dark.mp4`).
-2. Reference `"clip": "terminal.mp4"` or `"clips": ["phone_light.mp4", "phone_dark.mp4"]` in your scene entries inside `script.json` (`"compositionId": "HybridFootageQuickstart"` or your custom composition).
-3. Render with `python scripts/build_episode.py episodes/<your-episode>` — `stage_public_assets` automatically wires `scene.clipAsset` / `scene.clipAssets` into `<MacWindowMockup>`, `<PhoneMockupFrame>`, `<DeviceCarouselTrack>`, and `<DiagonalSplitStage>`.
+# Preview interactively in Remotion Studio
+npm run studio
+```
 
 Outputs generated under `episodes/<your-episode>/output/`:
 - `final_video.mp4` — `1920×1080`, 30fps, H.264 + AAC `-14 LUFS` (Voice + Procedural SFX + Ducked BGM)
 - `cover.png` — Extracted opening cover frame
 - `qa_contact_sheet.jpg` & `qa_report.json` — Automated visual & numeric continuity QA report
-
-### Preview Interactively in Remotion Studio
-```bash
-npm run studio
-```
 
 ## License
 [MIT](LICENSE)

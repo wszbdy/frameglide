@@ -1,0 +1,63 @@
+{
+  "episodeId": "demo-editorial-briefing",
+  "compositionId": "EditorialBriefingQuickstart",
+  "lightThemeId": "L9_editorial_paper",
+  "seriesName": "FrameGlide",
+  "episodeNumber": "V3.0",
+  "title": "FrameGlide v3.0 Editorial Cursor-Highlight & Screenshot Collage Demo",
+  "voice": "zh-CN-YunjianNeural",
+  "voiceRate": "+15%",
+  "voicePitch": "+0Hz",
+  "bgmStyle": "tech_pulse",
+  "sfxEnabled": true,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "coverTimeSec": 1.6,
+  "scenes": [
+    {
+      "id": "ed_01_collage",
+      "type": "ed_collage",
+      "theme": "light",
+      "narration": "多窗口截图不再平铺堆砌，用虚线导流连入红框锁区，再砸下核心结论印章！",
+      "captions": [
+        "多窗口截图**叠层拼贴** + 虚线机制导流",
+        "红框锁区配合**结论印章**，一眼看懂关系！"
+      ]
+    },
+    {
+      "id": "ed_02_cursor_doc",
+      "type": "ed_cursor_doc",
+      "theme": "light",
+      "cursorSfx": true,
+      "narration": "遇到密密麻麻的英文原件，镜头推近切换文本光标划出荧光黄高亮，同步点出中文结论和终端留痕浮窗！",
+      "captions": [
+        "2.5D 推近原件 + **I-Beam 光标**划出荧光黄高亮",
+        "箭头指点条款，同步弹出**中文结论与暗色终端浮窗**！"
+      ]
+    },
+    {
+      "id": "ed_03_quote",
+      "type": "ed_quote",
+      "theme": "light",
+      "narration": "外文发声贴直接套上暗色声波警报头，用满幅荧光黄大字提炼核心中文观点！",
+      "captions": [
+        "外文帖套上**声波警报头**，滤除碎片噪音",
+        "**荧光黄大字**直译核心观点，手机秒读！"
+      ]
+    },
+    {
+      "id": "ed_04_console",
+      "type": "ed_dual_console",
+      "theme": "dark",
+      "transition": "zoom_blur",
+      "transitionFrames": 20,
+      "zoomBlurAmount": 80,
+      "narration": "切入暗色技术面板，左边嵌入真实仓库截图，右边联动分布式节点拓扑图！",
+      "captions": [
+        "径向缩放切入**暗色技术双栏面板**",
+        "左嵌**仓库截图** + 右配**动态节点拓扑网络**！"
+      ]
+    }
+  ]
+}

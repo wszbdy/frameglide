@@ -120,6 +120,33 @@ def _synth_open_hit(sr: int) -> np.ndarray:
     return (out / peak) * 0.65
 
 
+def _synth_cursor_click(sr: int) -> np.ndarray:
+    """Crisp tactile trackpad micro-click for cursor point & selection lock."""
+    duration = 0.045
+    n = int(sr * duration)
+    t = np.linspace(0.0, duration, n, endpoint=False)
+    click = (
+        np.sin(2.0 * math.pi * (1950.0 * np.exp(-t * 95.0) + 620.0) * t)
+        * np.exp(-t * 130.0)
+        * (1.0 - np.exp(-t * 1400.0))
+    )
+    peak = np.max(np.abs(click)) + 1e-9
+    return (click / peak) * 0.34
+
+
+def _synth_marker_swipe(sr: int, duration: float = 0.34, seed: int = 77) -> np.ndarray:
+    """Soft felt-tip highlighter brush sweep synced to I-beam yellow marker reveal."""
+    n = int(sr * duration)
+    t = np.linspace(0.0, duration, n, endpoint=False)
+    rng = np.random.default_rng(seed)
+    noise = rng.standard_normal(n)
+    sos = signal.butter(2, [1500, 4400], btype="bandpass", fs=sr, output="sos")
+    env = np.sin(math.pi * (t / duration)) ** 1.3
+    brush = signal.sosfilt(sos, noise) * env
+    peak = np.max(np.abs(brush)) + 1e-9
+    return (brush / peak) * 0.20
+
+
 def generate_event_sfx_track(
     episode_dir: Path, output_dir: Path, duration_sec: float, sr: int = 48000
 ) -> Path | None:
@@ -155,6 +182,19 @@ def generate_event_sfx_track(
         pop_time = start_sec + (0.48 if idx == 0 else 0.55)
         pop = _synth_soft_pop(sr, pitch_hz=580.0 + (idx % 3) * 70.0)
         _add_mono_to_stereo(buf, pop, int(pop_time * sr), pan=0.08 if idx % 2 == 0 else -0.08, gain=0.35)
+
+        # 4. Editorial cursor-highlight & stamp Foley cues when beat uses I-beam / cursor callouts
+        sc_type = str(scene.get("type", ""))
+        if scene.get("cursorSfx") or sc_type in ("ed_cursor_doc", "ed_screenshot_annotator"):
+            swipe1 = _synth_marker_swipe(sr, duration=0.34, seed=200 + idx)
+            swipe2 = _synth_marker_swipe(sr, duration=0.34, seed=300 + idx)
+            click = _synth_cursor_click(sr)
+            stamp_pop = _synth_soft_pop(sr, pitch_hz=440.0)
+            # Aligns with f=16 (0.53s), f=30 (1.00s), stamp at f=45 (1.50s), pointer click at f=56 (1.87s)
+            _add_mono_to_stereo(buf, swipe1, int((start_sec + 0.53) * sr), pan=-0.10, gain=0.45)
+            _add_mono_to_stereo(buf, swipe2, int((start_sec + 1.00) * sr), pan=0.08, gain=0.45)
+            _add_mono_to_stereo(buf, stamp_pop, int((start_sec + 1.50) * sr), pan=0.14, gain=0.50)
+            _add_mono_to_stereo(buf, click, int((start_sec + 1.87) * sr), pan=0.16, gain=0.55)
 
     # Subtle cohesive studio room reflection (short 24ms/41ms early reflections)
     reverb = np.copy(buf)

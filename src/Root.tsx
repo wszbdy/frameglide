@@ -1,10 +1,14 @@
 import React from "react";
 import { Composition } from "remotion";
-import { OneTakeQuickstart, OneTakeQuickstartProps } from "./onetake/OneTakeQuickstart";
+import {
+  EditorialBriefingQuickstart,
+  EditorialBriefingQuickstartProps,
+} from "./onetake/EditorialBriefingQuickstart";
 import {
   HybridFootageQuickstart,
   HybridFootageQuickstartProps,
 } from "./onetake/HybridFootageQuickstart";
+import { OneTakeQuickstart, OneTakeQuickstartProps } from "./onetake/OneTakeQuickstart";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -85,6 +89,50 @@ export const RemotionRoot: React.FC = () => {
             },
           ],
         } satisfies HybridFootageQuickstartProps}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: Math.max(30, props.totalDurationInFrames || 180),
+          fps: props.fps || 30,
+          width: props.width || 1920,
+          height: props.height || 1080,
+        })}
+      />
+
+      <Composition
+        id="EditorialBriefingQuickstart"
+        component={EditorialBriefingQuickstart}
+        durationInFrames={180}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          episodeId: "demo-editorial-briefing",
+          compositionId: "EditorialBriefingQuickstart",
+          lightThemeId: "L9_editorial_paper",
+          seriesName: "FrameGlide",
+          episodeNumber: "V3.0",
+          title: "FrameGlide v3.0 Editorial Cursor-Highlight & Screenshot Collage",
+          fps: 30,
+          width: 1920,
+          height: 1080,
+          totalDurationInFrames: 180,
+          totalDurationSec: 6,
+          scenes: [
+            {
+              id: "ed_01_doc",
+              type: "ed_cursor_doc",
+              theme: "light",
+              narration: "Preview mode",
+              startFrame: 0,
+              durationInFrames: 180,
+              audioDelayFrames: 0,
+              audioFile: "",
+              audioDurationSec: 6,
+              timedCaptions: [
+                { text: "FrameGlide v3.0 Cursor-Driven Document Highlighting", startMs: 0, endMs: 6000 },
+              ],
+            },
+          ],
+        } satisfies EditorialBriefingQuickstartProps}
         calculateMetadata={({ props }) => ({
           durationInFrames: Math.max(30, props.totalDurationInFrames || 180),
           fps: props.fps || 30,
