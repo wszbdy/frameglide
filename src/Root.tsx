@@ -9,6 +9,10 @@ import {
   HybridFootageQuickstartProps,
 } from "./onetake/HybridFootageQuickstart";
 import { OneTakeQuickstart, OneTakeQuickstartProps } from "./onetake/OneTakeQuickstart";
+import {
+  UniversalTemplateVideo,
+  UniversalTemplateVideoProps,
+} from "./onetake/UniversalTemplateVideo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -133,6 +137,50 @@ export const RemotionRoot: React.FC = () => {
             },
           ],
         } satisfies EditorialBriefingQuickstartProps}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: Math.max(30, props.totalDurationInFrames || 180),
+          fps: props.fps || 30,
+          width: props.width || 1920,
+          height: props.height || 1080,
+        })}
+      />
+
+      <Composition
+        id="FrameGlideUniversal"
+        component={UniversalTemplateVideo}
+        durationInFrames={180}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          episodeId: "demo-v35-all-genres",
+          compositionId: "FrameGlideUniversal",
+          genre: "github",
+          lightThemeId: "L10_comic_cream",
+          seriesName: "FrameGlide",
+          episodeNumber: "V3.5",
+          title: "FrameGlide v3.5 · 6 Genres × 30 Light-Paper Templates",
+          fps: 30,
+          width: 1920,
+          height: 1080,
+          totalDurationInFrames: 180,
+          totalDurationSec: 6,
+          scenes: [
+            {
+              id: "u_01_github",
+              template: "github_repo_tour",
+              narration: "Preview mode",
+              startFrame: 0,
+              durationInFrames: 180,
+              audioDelayFrames: 0,
+              audioFile: "",
+              audioDurationSec: 6,
+              timedCaptions: [
+                { text: "FrameGlide v3.5 · 80% 全幅 GitHub 仓库开场", startMs: 0, endMs: 6000 },
+              ],
+            },
+          ],
+        } satisfies UniversalTemplateVideoProps}
         calculateMetadata={({ props }) => ({
           durationInFrames: Math.max(30, props.totalDurationInFrames || 180),
           fps: props.fps || 30,

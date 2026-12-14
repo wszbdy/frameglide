@@ -78,6 +78,14 @@ def main():
     output_dir = episode_dir / "output"
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    # Step 0: Guardrail validation (catches genre/template typos & missing assets before TTS)
+    if "--skip-validate" not in sys.argv:
+        run_step(
+            [sys.executable, str(project_root / "scripts" / "validate_script.py"), str(episode_dir)],
+            cwd=project_root,
+            title="Step 0/4 · Script, Genre & Asset Guardrail Validation",
+        )
+
     # Step 1: Edge-TTS voiceover & WordBoundary frame-accurate timeline
     run_step(
         [sys.executable, str(project_root / "scripts" / "generate_audio.py"), str(episode_dir)],

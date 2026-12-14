@@ -1,0 +1,156 @@
+{
+  "episodeId": "demo-v35-all-genres",
+  "compositionId": "FrameGlideUniversal",
+  "genre": "github",
+  "lightThemeId": "L10_comic_cream",
+  "seriesName": "FrameGlide",
+  "episodeNumber": "V3.5",
+  "title": "FrameGlide v3.5：6 大题材 30 套浅色纸感模板全景演示",
+  "subtitle": "80% 全幅 GitHub 开场 · 6 大题材严格分流 · 纯 JSON 一键出片",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "voice": "zh-CN-YunjianNeural",
+  "voiceRate": "+10%",
+  "voicePitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "v35_01_github",
+      "template": "github_repo_tour",
+      "narration": "介绍开源项目，开场直接占屏百分之八十亮出真实仓库，红圈锁死星标数，字迹清清楚楚。",
+      "captions": [
+        "介绍开源项目",
+        "开场直接占屏 80% 亮真实仓库",
+        "红圈锁死星标，字迹清晰不裁切"
+      ],
+      "props": {
+        "tag": "01 / GITHUB 开源",
+        "headline": "80% 全幅仓库开场，彻底告别小格子裁切",
+        "repoFullName": "open-tools/frameglide-engine",
+        "stars": "56.8k",
+        "forks": "4.8k",
+        "license": "MIT",
+        "language": "TypeScript",
+        "stickyBadge": "占屏 80% · 零裁切",
+        "stickySubtext": "顶部瘦栏 + 底部 12.5% 安全字幕区",
+        "readmeTitle": "FrameGlide v3.5 Universal",
+        "readmeSummary": "6 大题材 30 套全浅色纸感模板，写一份 JSON 即可直出广电级成片。",
+        "command": "python scripts/build_episode.py episodes/my-video",
+        "commandLabel": "一条命令出片"
+      }
+    },
+    {
+      "id": "v35_02_news",
+      "template": "news_comic_duel",
+      "transition": "whip_pan",
+      "narration": "大厂正面硬刚热点，切暖纸粗黑硬阴影对决报，下方原文直接划出红波浪线。",
+      "captions": [
+        "大厂正面硬刚热点",
+        "切暖纸硬影 VS 漫画报",
+        "下方原文手绘红波浪线实锤"
+      ],
+      "props": {
+        "tag": "02 / 热点实证",
+        "headline": "双雄正面交锋：一手公告原件直接甩脸",
+        "leftName": "开源图谱方案",
+        "leftBadge": "本地秒级索引",
+        "leftLine1": "Token 消耗直降 99%",
+        "leftLine2": "零云端上传隐私安全",
+        "rightName": "传统全量盲读",
+        "rightBadge": "旧版工作流",
+        "rightLine1": "每次狂烧几十万字",
+        "rightLine2": "上下文频频爆表报错",
+        "sourceTitle": "公开实测报告原文摘录",
+        "sourceQuote": "Indexing the repository into a persistent call graph cuts average prompt token usage by 99.1% across real coding tasks.",
+        "sourceHighlightPhrase": "cuts average prompt token usage by 99.1%"
+      }
+    },
+    {
+      "id": "v35_03_knowledge",
+      "template": "knowledge_hub_map",
+      "lightThemeId": "L12_sky_notebook",
+      "transition": "arc_glide",
+      "narration": "纯讲底层架构原理，切晴空手账蓝生态中枢图，一个协议同时连起五大开发工具。",
+      "captions": [
+        "纯讲底层架构原理",
+        "切晴空手账蓝生态中枢图",
+        "一个协议同时连起五大工具"
+      ],
+      "props": {
+        "tag": "03 / 原理架构",
+        "headline": "统一协议中枢，一条线打通全链路开发工具",
+        "centerTitle": "MCP HUB",
+        "centerSubtitle": "开放标准协议",
+        "satellites": [
+          { "shortCode": "GH", "label": "GitHub 源码", "color": "#2563EB" },
+          { "shortCode": "IDE", "label": "AI 编程助手", "color": "#EA580C" },
+          { "shortCode": "DB", "label": "本地图谱库", "color": "#059669" },
+          { "shortCode": "WEB", "label": "浏览器调试", "color": "#DC2626" },
+          { "shortCode": "CLI", "label": "自动化终端", "color": "#4F46E5" }
+        ]
+      }
+    },
+    {
+      "id": "v35_04_data",
+      "template": "data_before_after",
+      "lightThemeId": "L13_editorial_ivory",
+      "transition": "zoom_blur",
+      "transitionFrames": 20,
+      "zoomBlurAmount": 80,
+      "narration": "讲前后数据反差，直接上浅红浅绿拉杆显影，两秒把效率差距拉开两个量级。",
+      "captions": [
+        "讲前后数据反差",
+        "浅红浅绿拉杆一扫显影",
+        "效率差距直接拉开两个量级"
+      ],
+      "props": {
+        "tag": "04 / 数据对比",
+        "headline": "前后消耗实测：一拉见高下",
+        "beforeLabel": "BEFORE · 全库逐文件盲读",
+        "beforeValue": "284,000 Tokens",
+        "beforeNote": "耗时 42 秒 · 上下文频频溢出",
+        "afterLabel": "AFTER · 图谱精准召回",
+        "afterValue": "2,410 Tokens",
+        "afterNote": "耗时 1.2 秒 · 一次命中调用链",
+        "deltaStamp": "实测省 99.1%"
+      }
+    },
+    {
+      "id": "v35_05_hook",
+      "template": "hook_slot_cycle",
+      "lightThemeId": "L11_mint_grid",
+      "transition": "whip_pan",
+      "narration": "高频列卖点就用薄荷青老虎机词槽，三秒把全部核心能力滚完，节奏爽快不枯燥。",
+      "captions": [
+        "高频列卖点用老虎机词槽",
+        "三秒把全部核心能力滚完"
+      ],
+      "props": {
+        "tag": "05 / 钩子盘点",
+        "prefixText": "一套引擎自动",
+        "slotItems": ["按题材选模板", "配浅色纸皮肤", "词级对齐字幕", "全自动质检出片"],
+        "subline": "6 大题材分流清晰，任何 AI 助手照表填 JSON 即可出片"
+      }
+    },
+    {
+      "id": "v35_06_story",
+      "template": "story_sketch_to_color",
+      "lightThemeId": "L10_comic_cream",
+      "transition": "zoom_push",
+      "narration": "故事复盘收尾用线稿到水彩翻书，让每期开源与科技拆解都像精装手账一样耐看。",
+      "captions": [
+        "故事复盘用线稿变水彩翻书",
+        "每期视频都像精装手账一样耐看"
+      ],
+      "props": {
+        "tag": "06 / 故事手绘",
+        "headline": "从黑白草稿到温暖成片，一镜到底一气呵成",
+        "draftTitle": "草稿 · 纯 JSON 脚本",
+        "draftSubtitle": "填好题材与每镜要点",
+        "finalTitle": "成片 · 30 套浅色纸感模板！",
+        "finalSubtitle": "广电级混音 + QA 守门直接可发",
+        "stampText": "v3.5 就绪"
+      }
+    }
+  ]
+}

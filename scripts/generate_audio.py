@@ -294,7 +294,9 @@ async def build_audio_timeline(episode_dir: Path) -> Path:
     timeline = {
         "episodeId": script["episodeId"],
         "compositionId": script.get("compositionId", "OneTakeVideo"),
+        "genre": script.get("genre"),
         "lightThemeId": script.get("lightThemeId"),
+        "rotationIndex": script.get("rotationIndex", 0),
         "seriesName": script.get("seriesName", "FrameGlide"),
         "episodeNumber": script.get("episodeNumber", "EP.01"),
         "title": script["title"],

@@ -5,3 +5,5 @@ export * from "./editorial";
 export * from "./OneTakeStage";
 export * from "./HybridFootageQuickstart";
 export * from "./EditorialBriefingQuickstart";
+export * from "./templates";
+export * from "./UniversalTemplateVideo";
