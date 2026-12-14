@@ -93,11 +93,12 @@ export const RepoStageTour: React.FC<RepoStageTourProps> = ({
       compactHeader
       paddingHorizontal={56}
     >
-      {/* 84%+ width browser hero window centered on light-paper backdrop */}
+      {/* ~80% full-screen width browser hero window strictly clamped inside SafeStageFrame */}
       <div
         style={{
           flex: 1,
-          width: "92%",
+          minHeight: 0,
+          width: "86%",
           margin: "0 auto",
           position: "relative",
           transform: `translate3d(0, ${((1 - enterP) * 28).toFixed(1)}px, 0) scale(${(0.96 + enterP * 0.04).toFixed(4)})`,
@@ -115,6 +116,7 @@ export const RepoStageTour: React.FC<RepoStageTourProps> = ({
           padding={0}
           style={{
             flex: 1,
+            minHeight: 0,
             display: "flex",
             flexDirection: "column",
             overflow: "hidden",
@@ -166,7 +168,7 @@ export const RepoStageTour: React.FC<RepoStageTourProps> = ({
           </div>
 
           {/* Main viewport: REAL screenshot/clip (zero cover crop!) or crisp built-in GitHub Light UI */}
-          <div style={{ flex: 1, position: "relative", overflow: "hidden", background: "#FFFFFF" }}>
+          <div style={{ flex: 1, minHeight: 0, position: "relative", overflow: "hidden", background: "#FFFFFF" }}>
             {clipAsset ? (
               <OffthreadVideo
                 src={staticFile(clipAsset)}
@@ -187,39 +189,47 @@ export const RepoStageTour: React.FC<RepoStageTourProps> = ({
                   overflow: "hidden",
                 }}
               >
-                <Img
-                  src={staticFile(imageAsset)}
+                <div
                   style={{
+                    position: "relative",
                     width: "100%",
                     height: scrollEndPx > 0 ? "auto" : "100%",
-                    objectFit: scrollEndPx > 0 ? undefined : "contain",
-                    objectPosition: "top center",
                     transform: `translate3d(0, ${scrollY.toFixed(1)}px, 0)`,
-                    display: "block",
                   }}
-                />
-                {circlePos && (
-                  <div
+                >
+                  <Img
+                    src={staticFile(imageAsset)}
                     style={{
-                      position: "absolute",
-                      left: `${circlePos.leftPct}%`,
-                      top: `${circlePos.topPct}%`,
-                      width: `${circlePos.widthPct}%`,
-                      height: `${circlePos.heightPct}%`,
-                      pointerEvents: "none",
+                      width: "100%",
+                      height: scrollEndPx > 0 ? "auto" : "100%",
+                      objectFit: scrollEndPx > 0 ? undefined : "contain",
+                      objectPosition: "top center",
+                      display: "block",
                     }}
-                  >
-                    <HandDrawnCircle
-                      localFrame={localFrame}
-                      startFrame={18}
-                      durationFrames={20}
-                      color={tokens.alertRed}
-                      strokeWidth={5}
-                      insetX={-12}
-                      insetY={-8}
-                    />
-                  </div>
-                )}
+                  />
+                  {circlePos && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: `${circlePos.leftPct}%`,
+                        top: `${circlePos.topPct}%`,
+                        width: `${circlePos.widthPct}%`,
+                        height: `${circlePos.heightPct}%`,
+                        pointerEvents: "none",
+                      }}
+                    >
+                      <HandDrawnCircle
+                        localFrame={localFrame}
+                        startFrame={18}
+                        durationFrames={20}
+                        color={tokens.alertRed}
+                        strokeWidth={5}
+                        insetX={-12}
+                        insetY={-8}
+                      />
+                    </div>
+                  )}
+                </div>
               </div>
             ) : (
               /* High-craft built-in GitHub Light page UI when no image file is passed */
